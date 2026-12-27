@@ -1,0 +1,14 @@
+{
+  "name": "docparse-x402",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "PDF, DOCX, XLSX & HTML to clean Markdown and structured JSON tables API powered by x402 v2 (Base & Solana USDC), Polar.sh card keys, and Remote MCP (TDQS 4.5+).",
+  "scripts": {
+    "start": "node dist/server.mjs",
+    "test": "node --test tests/run.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
