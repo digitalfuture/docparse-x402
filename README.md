@@ -9,6 +9,8 @@ Zero-dependency Node.js document parser engineered for **Google Cloud Run Starte
   - Solana Mainnet (`solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp`): `5Krb4iAfhSUapx3Bq6P21WDRLGgCkpGPfHMexaM1kqKy`
 - **🚀 30-Second Quickstart (Claude Code, Cursor, LangGraph, OpenAI Agents):** https://github.com/digitalfuture/mcp-x402-quickstart
 
+[![DocParse MCP connector](https://glama.ai/mcp/connectors/io.github.digitalfuture/docparse-x402/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.digitalfuture/docparse-x402)
+
 ## Endpoints & MCP Tools
 | Endpoint | MCP Tool (`verb_noun`) | Price (USDC) | Description |
 | :--- | :--- | :---: | :--- |
