@@ -10,6 +10,8 @@ Zero-dependency Node.js document parser engineered for **Google Cloud Run Starte
 - **🚀 30-Second Quickstart (Claude Code, Cursor, LangGraph, OpenAI Agents):** https://github.com/digitalfuture/mcp-x402-quickstart
 
 [![DocParse MCP connector](https://glama.ai/mcp/connectors/io.github.digitalfuture/docparse-x402/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.digitalfuture/docparse-x402)
+[![DocParse on x402-list](https://x402-list.com/badge/docparse.svg)](https://x402-list.com/services/docparse?utm_source=badge&utm_medium=referral&utm_campaign=embed)
+[![DocParse uptime on x402-list](https://x402-list.com/badge/docparse.svg?data=uptime)](https://x402-list.com/services/docparse?utm_source=badge&utm_medium=referral&utm_campaign=embed)
 
 ## Endpoints & MCP Tools
 | Endpoint | MCP Tool (`verb_noun`) | Price (USDC) | Description |
