@@ -7,6 +7,7 @@ Zero-dependency Node.js document parser engineered for **Google Cloud Run Starte
 - **Dual-Rail `x402 v2` USDC (Pay-Per-Call, Zero API Key):**
   - Base Mainnet (`eip155:8453`): `0x09E9519dC2b8492E5A272945e15d70199B8aF6B4`
   - Solana Mainnet (`solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp`): `5Krb4iAfhSUapx3Bq6P21WDRLGgCkpGPfHMexaM1kqKy`
+- **📦 Offline Standalone Skill ($6 on Agensi.io):** https://www.agensi.io/skills/offline-pdf-docx-xlsx-html-to-markdown-table-parser
 - **🚀 30-Second Quickstart (Claude Code, Cursor, LangGraph, OpenAI Agents):** https://github.com/digitalfuture/mcp-x402-quickstart
 
 [![DocParse MCP connector](https://glama.ai/mcp/connectors/io.github.digitalfuture/docparse-x402/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.digitalfuture/docparse-x402)
