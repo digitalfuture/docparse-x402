@@ -1,5 +1,6 @@
 # DocParse — PDF, DOCX, XLSX & HTML to Markdown & JSON Tables (`x402` + `MCP`)
 
+[![DocParse — Serverdex Report Card](https://serverdex.io/server/io-github-digitalfuture-docparse-x402/report-badge.svg)](https://serverdex.io/server/io-github-digitalfuture-docparse-x402?utm_source=report-badge)
 Zero-dependency Node.js document parser engineered for **Google Cloud Run Starter Tier** (`--no-build`), AI agents, and Remote MCP clients. Follows the **DigitalFuture TDQS 4.5+ standard** (7 `verb_noun` annotated MCP tools).
 
 ## Payment Options
