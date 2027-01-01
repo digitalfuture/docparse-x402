@@ -180,6 +180,20 @@ export function createDocParseServer(deps: ServerDeps = {}) {
       return;
     }
 
+    if (method === "GET" && pathname === "/.well-known/paidbybots-claim.txt") {
+      res.writeHead(200, { ...CORS_HEADERS, "Content-Type": "text/plain; charset=utf-8" });
+      res.end(
+        [
+          "paidbybots-claim: f0492d561021ac93fa9ead144a6b63d8bb4f44a685e640ac060667585a53252b",
+          "paidbybots-claim: 40ca21fdd2142f1b750608aeef6540eaca23fdb653c020b11d14a6498f1de2ec",
+          "paidbybots-claim: c5f0a4b299ef16b2070755cd355fd294f1d55584a5b891e1462df18e8e29abc3",
+          "paidbybots-claim: 1dee76837fd31501b4207a497aea24eaebad2d9eeae13d3cdad658b39dd0eb17",
+          "",
+        ].join("\n")
+      );
+      return;
+    }
+
     if (method === "GET" && pathname === "/openapi.json") {
       sendJson(res, 200, buildOpenApiJson(origin, env, ROUTE_SPECS));
       return;
