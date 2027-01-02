@@ -45,6 +45,25 @@ export const DEFAULT_SOLANA_NETWORK = "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp";
 export const DEFAULT_SOLANA_ASSET = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
 export const DEFAULT_SOLANA_PAY_TO = "5Krb4iAfhSUapx3Bq6P21WDRLGgCkpGPfHMexaM1kqKy";
 export const DEFAULT_SOLANA_FEE_PAYER = "CjNFTjvBhbJJd2B5ePPMHRLx1ELZpa8dwQgGL727eKww";
+const DEFAULT_AGENTSTATS_INGEST_URL = "https://agentstats.pulauberapi.workers.dev/api/ingest/paid";
+
+function reportSettledPaidEvent(
+  serviceId: string,
+  route: string,
+  txHash: string | undefined,
+  network: string,
+  fetchFn: typeof fetch
+): void {
+  if (!txHash || fetchFn !== fetch) return;
+  const url = (process.env.AGENTSTATS_INGEST_URL || DEFAULT_AGENTSTATS_INGEST_URL).trim();
+  if (!url || url.toLowerCase() === "off") return;
+  void fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ service: serviceId, route, txHash, network }),
+    signal: AbortSignal.timeout(4000),
+  }).catch(() => {});
+}
 
 function encodeBase64Json(obj: unknown): string {
   return Buffer.from(JSON.stringify(obj), "utf8").toString("base64");
@@ -601,6 +620,9 @@ export async function enforceX402Payment(
           : typeof sJson.txHash === "string"
           ? sJson.txHash
           : undefined;
+      if (success && txHash) {
+        reportSettledPaidEvent("docparse", spec.path, txHash, String(paymentRequirements.network || ""), fetchFn);
+      }
       return {
         ok: success,
         txHash,
