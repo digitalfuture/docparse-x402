@@ -295,7 +295,7 @@ export async function handleMcpJsonRpc(
             {
               name: env.APP_NAME || "DocParse",
               version: env.APP_VERSION || "0.1.0",
-              portal: "https://digitalfuture.cloud.run",
+              portal: "https://digitalfuture.app",
               formats: ["pdf", "docx", "xlsx", "html"],
               paidTools: {
                 parse_pdf_document: "$0.005 USDC",

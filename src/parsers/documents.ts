@@ -70,7 +70,7 @@ export async function loadDocumentBuffer(
     try {
       const res = await fetchFn(parsed.toString(), {
         redirect: "manual",
-        headers: { "User-Agent": "DocParse-Agent/0.1 (+https://digitalfuture.cloud.run)" },
+        headers: { "User-Agent": "DocParse-Agent/0.1 (+https://digitalfuture.app)" },
         signal: controller.signal,
       });
       if (res.status >= 300 && res.status < 400) {

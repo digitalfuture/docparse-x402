@@ -48,7 +48,7 @@ export function buildX402DiscoveryJson(origin: string, env: Env, specs: Record<s
     x402Version: 2,
     provider: {
       name: env.APP_NAME || "DocParse",
-      website: "https://digitalfuture.cloud.run",
+      website: "https://digitalfuture.app",
       repository: "https://github.com/digitalfuture/docparse-x402",
       mcp: `${origin}/mcp`,
       agentCard: `${origin}/.well-known/agent.json`,
@@ -98,7 +98,7 @@ export function buildOpenApiJson(origin: string, env: Env, specs: Record<string,
       title: env.APP_NAME || "DocParse",
       version: env.APP_VERSION || "0.1.0",
       description: "Convert PDF, DOCX, XLSX & HTML documents into clean Markdown and normalized JSON/CSV tables for AI agents.",
-      contact: { name: "DigitalFuture", email: "contact@pulauberapi.workers.dev", url: "https://digitalfuture.cloud.run" },
+      contact: { name: "DigitalFuture", email: "contact@pulauberapi.workers.dev", url: "https://digitalfuture.app" },
     },
     servers: [{ url: origin }],
     paths,
@@ -111,7 +111,7 @@ export function buildLlmsTxt(origin: string): string {
 > Zero-dependency Node.js document parser running on Google Cloud Run. Converts PDF, DOCX, XLSX & HTML into clean Markdown, JSON records, and CSV tables. Never charged on errors.
 
 ## Discovery & Free Demo
-- Portal: https://digitalfuture.cloud.run
+- Portal: https://digitalfuture.app
 - OpenAPI 3.1.0: ${origin}/openapi.json
 - x402 Manifest: ${origin}/.well-known/x402.json
 - A2A Agent Card: ${origin}/.well-known/agent.json
@@ -175,7 +175,7 @@ export function renderLandingHtml(origin: string, env: Env): string {
       <a class="btn" href="${POLAR_CHECKOUT_URL}" target="_blank" rel="noopener">Buy Credits →</a>
     </div>
     <div class="links">
-      <a href="https://digitalfuture.cloud.run">← DigitalFuture Hub</a>
+      <a href="https://digitalfuture.app">← DigitalFuture Hub</a>
       <a href="/openapi.json">openapi.json</a>
       <a href="/.well-known/x402.json">x402.json</a>
       <a href="/.well-known/agent.json">agent.json</a>

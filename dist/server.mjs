@@ -1,10 +1,10 @@
-// docparse/src/server.ts
+// src/server.ts
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-// docparse/src/storage/memory.ts
+// src/storage/memory.ts
 var MemoryDocParseStore = class {
   keys = /* @__PURE__ */ new Map();
   claims = /* @__PURE__ */ new Map();
@@ -85,10 +85,10 @@ var MemoryDocParseStore = class {
   }
 };
 
-// docparse/src/parsers/documents.ts
+// src/parsers/documents.ts
 import { inflateSync } from "node:zlib";
 
-// docparse/src/parsers/zip.ts
+// src/parsers/zip.ts
 import { inflateRawSync } from "node:zlib";
 var MAX_ENTRIES = 200;
 var MAX_ENTRY_BYTES = 10 * 1024 * 1024;
@@ -161,7 +161,7 @@ function readZipEntries(buf) {
   return files;
 }
 
-// docparse/src/parsers/documents.ts
+// src/parsers/documents.ts
 var MAX_FILE_BYTES = 5 * 1024 * 1024;
 var FETCH_TIMEOUT_MS = 1e4;
 function isPrivateOrBlockedHost(hostname) {
@@ -207,7 +207,7 @@ async function loadDocumentBuffer(input, fetchFn = fetch, maxBytes = MAX_FILE_BY
     try {
       const res = await fetchFn(parsed.toString(), {
         redirect: "manual",
-        headers: { "User-Agent": "DocParse-Agent/0.1 (+https://digitalfuture.cloud.run)" },
+        headers: { "User-Agent": "DocParse-Agent/0.1 (+https://digitalfuture.app)" },
         signal: controller.signal
       });
       if (res.status >= 300 && res.status < 400) {
@@ -798,10 +798,10 @@ async function extractDocumentTables(input, fetchFn = fetch) {
   throw new Error("Unsupported document format. Provide PDF, DOCX, XLSX, or HTML.");
 }
 
-// docparse/src/keys/usdc-keys.ts
+// src/keys/usdc-keys.ts
 import { createHash, randomBytes } from "node:crypto";
 
-// docparse/src/keys/polar-keys.ts
+// src/keys/polar-keys.ts
 var POLAR_ORG_ID = "7b94deb2-f8f5-4248-a1f7-4692422053f1";
 var POLAR_CHECKOUT_URL = "https://buy.polar.sh/polar_cl_FJa66QZyMpP1QpVxGxYcrYiz4Qd4GBmGywNSV1uySi6";
 var POLAR_VALIDATE_URL = "https://api.polar.sh/v1/customer-portal/license-keys/validate";
@@ -885,7 +885,7 @@ async function resolvePolarApiKey(apiKey, store, fetchFn = fetch) {
   return { ok: true, keyHash, record, provisioned: true };
 }
 
-// docparse/src/keys/usdc-keys.ts
+// src/keys/usdc-keys.ts
 var BASE_USDC_CONTRACT = "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913";
 var TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
 var DEFAULT_BASE_RPC = "https://mainnet.base.org";
@@ -1029,7 +1029,7 @@ async function lookupApiKeyBalance(apiKey, store) {
   return store.getApiKey(await sha256Hex(apiKey));
 }
 
-// docparse/src/x402/middleware.ts
+// src/x402/middleware.ts
 var DEFAULT_PAY_TO_BASE = "0x09E9519dC2b8492E5A272945e15d70199B8aF6B4";
 var DEFAULT_NETWORK_BASE = "eip155:8453";
 var DEFAULT_ASSET_BASE = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
@@ -1521,7 +1521,7 @@ async function enforceX402Payment(requestUrl, headers, spec, env, store, fetchFn
   return { allowed: true, paid: true, paymentMethod: "x402", settle };
 }
 
-// docparse/src/mcp/handler.ts
+// src/mcp/handler.ts
 var MCP_TOOLS = [
   {
     name: "get_docparse_info",
@@ -1761,7 +1761,7 @@ async function handleMcpJsonRpc(rawBody, requestUrl, headers, env, store, fetchF
             {
               name: env.APP_NAME || "DocParse",
               version: env.APP_VERSION || "0.1.0",
-              portal: "https://digitalfuture.cloud.run",
+              portal: "https://digitalfuture.app",
               formats: ["pdf", "docx", "xlsx", "html"],
               paidTools: {
                 parse_pdf_document: "$0.005 USDC",
@@ -1898,7 +1898,7 @@ async function handleMcpJsonRpc(rawBody, requestUrl, headers, env, store, fetchF
   return rpcOk(body.id, { content: [{ type: "text", text: JSON.stringify(result, null, 2) }] }, extraHeaders);
 }
 
-// docparse/src/web/landing.ts
+// src/web/landing.ts
 function buildAgentCard(origin, env) {
   return {
     name: env.APP_NAME || "DocParse",
@@ -1934,7 +1934,7 @@ function buildX402DiscoveryJson(origin, env, specs) {
     x402Version: 2,
     provider: {
       name: env.APP_NAME || "DocParse",
-      website: "https://digitalfuture.cloud.run",
+      website: "https://digitalfuture.app",
       repository: "https://github.com/digitalfuture/docparse-x402",
       mcp: `${origin}/mcp`,
       agentCard: `${origin}/.well-known/agent.json`,
@@ -1983,7 +1983,7 @@ function buildOpenApiJson(origin, env, specs) {
       title: env.APP_NAME || "DocParse",
       version: env.APP_VERSION || "0.1.0",
       description: "Convert PDF, DOCX, XLSX & HTML documents into clean Markdown and normalized JSON/CSV tables for AI agents.",
-      contact: { name: "DigitalFuture", email: "contact@pulauberapi.workers.dev", url: "https://digitalfuture.cloud.run" }
+      contact: { name: "DigitalFuture", email: "contact@pulauberapi.workers.dev", url: "https://digitalfuture.app" }
     },
     servers: [{ url: origin }],
     paths
@@ -1995,7 +1995,7 @@ function buildLlmsTxt(origin) {
 > Zero-dependency Node.js document parser running on Google Cloud Run. Converts PDF, DOCX, XLSX & HTML into clean Markdown, JSON records, and CSV tables. Never charged on errors.
 
 ## Discovery & Free Demo
-- Portal: https://digitalfuture.cloud.run
+- Portal: https://digitalfuture.app
 - OpenAPI 3.1.0: ${origin}/openapi.json
 - x402 Manifest: ${origin}/.well-known/x402.json
 - A2A Agent Card: ${origin}/.well-known/agent.json
@@ -2058,7 +2058,7 @@ function renderLandingHtml(origin, env) {
       <a class="btn" href="${POLAR_CHECKOUT_URL}" target="_blank" rel="noopener">Buy Credits \u2192</a>
     </div>
     <div class="links">
-      <a href="https://digitalfuture.cloud.run">\u2190 DigitalFuture Hub</a>
+      <a href="https://digitalfuture.app">\u2190 DigitalFuture Hub</a>
       <a href="/openapi.json">openapi.json</a>
       <a href="/.well-known/x402.json">x402.json</a>
       <a href="/.well-known/agent.json">agent.json</a>
@@ -2093,7 +2093,7 @@ function renderLandingHtml(origin, env) {
 </html>`;
 }
 
-// docparse/src/server.ts
+// src/server.ts
 var __dirname = path.dirname(fileURLToPath(import.meta.url));
 var MAX_BODY_BYTES = 8 * 1024 * 1024;
 var ROUTE_SPECS = {
